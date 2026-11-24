@@ -1,0 +1,87 @@
+{
+  "descripcion": "Calibración en energía E(c) = a0 + a1*c + a2*c^2 [keV], NaI(Tl) + MCA 1024 canales",
+  "configuracion": "fine gain 0.79 (NO vale para los datos de poisson/)",
+  "fecha": "2026-11-18",
+  "espectros": [
+    "espectro_sol_de_noche_1.CNF",
+    "espectro_sal_despues_de_sol_de_noche_y_con_todos_los_puntos_y_orden_3.CNF"
+  ],
+  "fondo": "fondo_calibracion_cubica.CNF",
+  "modelo": "poly2",
+  "coeficientes": [
+    -27.14860690179269,
+    2.7475870659644013,
+    0.00041821542145309415
+  ],
+  "errores": [
+    0.3017273882297357,
+    0.0033996036146857244,
+    4.69321583086697e-06
+  ],
+  "covarianza": [
+    [
+      0.09103941680793766,
+      -0.0010097008597532004,
+      1.2066604308915404e-06
+    ],
+    [
+      -0.0010097008597532004,
+      1.1557304736984243e-05,
+      -1.43557092662146e-08
+    ],
+    [
+      1.2066604308915404e-06,
+      -1.43557092662146e-08,
+      2.202627483510034e-11
+    ]
+  ],
+  "chi2": 3.1405378572145914,
+  "dof": 3,
+  "p_valor": 0.3704604412909779,
+  "rango_canales": [
+    95.34321156610015,
+    851.2360010187776
+  ],
+  "rango_keV": [
+    238.63,
+    2614.51
+  ],
+  "puntos": [
+    {
+      "etiqueta": "212Pb (Sol)",
+      "E_keV": 238.63,
+      "canal": 95.34321156610015,
+      "error_canal": 0.01589085049431001
+    },
+    {
+      "etiqueta": "228Ac (Sol, ef.)",
+      "E_keV": 336.2,
+      "canal": 129.79399112034366,
+      "error_canal": 0.06597623016064187
+    },
+    {
+      "etiqueta": "208Tl (Sol)",
+      "E_keV": 583.19,
+      "canal": 215.0379686480183,
+      "error_canal": 0.09184445831260601
+    },
+    {
+      "etiqueta": "228Ac (Sol, doble)",
+      "E_keV": 911.2,
+      "canal": 325.3481743282483,
+      "error_canal": 0.5801322190855921
+    },
+    {
+      "etiqueta": "40K (Sal)",
+      "E_keV": 1460.82,
+      "canal": 502.418267310849,
+      "error_canal": 1.0128964161632477
+    },
+    {
+      "etiqueta": "208Tl (Sol)",
+      "E_keV": 2614.51,
+      "canal": 851.2360010187776,
+      "error_canal": 0.49211993803092524
+    }
+  ]
+}
