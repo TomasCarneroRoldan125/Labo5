@@ -44,9 +44,11 @@ Flujo de dependencias: `02_calibracion` escribe `resultados/calibracion_fg079.js
 2. Comparación de los fondos close y faraway, en cuentas y en cps.
 3. Suma de los 176 espectros de Poisson y resta del fondo escalado por tiempo, con incerteza poissoniana propagada.
 4. Ajuste gaussiano del fotopico del K-40 restringido a [605, 682], para excluir la cola Compton de la izquierda.
-5. Ventana μ ± 1.2σ para integrar cada archivo, seguida del test de Poisson: factor de Fano y χ² con bins agrupados hasta que las frecuencias esperadas lleguen a 5.
+5. Ventana μ ± 1.2σ para integrar cada archivo, seguida del test de Poisson: factor de Fano y χ² con bins agrupados hasta que las frecuencias esperadas lleguen a 5 (incluyendo las colas de la Poisson).
+6. Poisson variando λ: ventanas μ ± kσ (k = 0.3, 1.2, 3) y tiempos de 15 a 120 s, sumando archivos consecutivos ordenados por `start_time` (`matriz`, `casos`, `chi2_poisson`). Se usan cuentas brutas, sin restar el fondo: restar un promedio rompe varianza = media, y por el teorema de Raikov, si el total es Poisson, la parte del ⁴⁰K también lo es.
+7. Controles previos: deriva entre mitades de la serie y autocorrelación de paso 1.
 
-**`02_calibracion.ipynb`**: calibración en energía nueva con varios picos: fuente "Sol de Noche" (cadena del Th-232: 238, 338, 583, 911, 2614 keV) más el K-40 de la sal. Compara polinomios de orden 1, 2 y 3 con χ², y el cuadrático es el que mejor ajusta. Estos espectros se tomaron con **otra ganancia** (fine gain 0.79, con el K-40 cerca del canal 500), así que su calibración no se puede aplicar directo a los datos de `datos/poisson/`.
+**`02_calibracion.ipynb`**: calibración en energía nueva con varios picos: fuente "Sol de Noche" (cadena del Th-232: 238, 338, 583, 911, 2614 keV) más el K-40 de la sal. Compara polinomios de orden 1, 2 y 3 con χ², y el cuadrático es el que mejor ajusta. Errores (explicados en la celda md "La cadena de errores"): cada centroide lleva error estadístico más sistemático (semi-rango entre 6 ventanas × fondo lineal/cuadrático; el 911 usa su doble gaussiana), y se pasa a energía con la pendiente local de la cuadrática, iterada. Los picos de 238 y 338 keV usan energía efectiva (líneas sin resolver pesadas por intensidad). Controles con picos no usados: 727 keV del Bi-212 (línea sola) y el multiplete de ~1600 keV. Estos espectros se tomaron con **otra ganancia** (fine gain 0.79, con el K-40 cerca del canal 500), así que su calibración no se puede aplicar directo a los datos de `datos/poisson/`.
 
 **`resultados/calibracion_fg079.json` + `src/calibracion.py`**: la última celda de `02_calibracion.ipynb` guarda la calibración cuadrática (coeficientes, covarianza, χ², rango válido de canales 95–851). Para usarla en otro notebook: `from src.calibracion import Calibracion; cal = Calibracion.cargar()`, con `cal.energia(c)`, `cal.canal(E)`, `cal.energia_con_error(mu, dmu)` y `cal.eje_energia(ax)`. Solo vale para fine gain 0.79. Si se rehace la calibración, volver a correr esa celda.
 
@@ -62,6 +64,6 @@ Flujo de dependencias: `02_calibracion` escribe `resultados/calibracion_fg079.js
 
 - Gráficos siempre con fondo oscuro: cada celda que grafica llama a `plt.style.use('dark_background')` y usa colores claros.
 - Estilo de celda: un bloque con encabezado `# ====` y pasos numerados, un resumen impreso con `print("=" * N)` y un gráfico con cuadro de texto (`ax.text(..., bbox=...)`) y eje superior en keV (`secondary_xaxis`).
-- Usar tiempos vivos (`livetime`) y no tiempos nominales. Algunas celdas todavía tienen `t_poisson = 2640.0` escrito a mano.
+- Usar tiempos vivos (`livetime`) y no tiempos nominales. En `01_poisson`, `t_poisson` es la suma de los tiempos vivos de los 176 archivos (≈ 2635 s).
 - Varias conclusiones están escritas a mano en strings ("Sigue Poisson", "p-valor > 0.05", "tasas idénticas"). Si cambian los datos o la ventana, hay que actualizarlas o calcularlas a partir de los resultados.
 - Las etiquetas LaTeX dentro de f-strings deben ir como `rf"..."` o con `\\`, para evitar los `DeprecationWarning` por escapes inválidos (`\m`, `\l`).
